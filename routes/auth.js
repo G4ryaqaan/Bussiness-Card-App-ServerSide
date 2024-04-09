@@ -13,8 +13,8 @@ router.post('/', async (req, res) => {
             */
 
         let user = await User.findOne( { email: req.body.email });
-        if (!user) 
-            user = await User.findOne( { username: req.body.email });
+        //if (!user) 
+            //user = await User.findOne( { username: req.body.email });
 
         if (!user) 
             return res.status(401).send({ message: 'Invalid Email or Password' });
@@ -28,8 +28,11 @@ router.post('/', async (req, res) => {
 
         const token = user.generateAuthToken();
         res.status(200).send({ data: token, message: "Logged in successfully" })
+        console.log("Logged in successfully" )
+
 
     } catch (error) {
+        console.log(error.message)
         res.status(500).send({ message: error.message })//'Server Error, Please try again...'})
     }
 })

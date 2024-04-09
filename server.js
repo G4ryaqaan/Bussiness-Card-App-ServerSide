@@ -11,6 +11,7 @@ const dbconnection = require('./db');
 dbconnection()
 
 // middlewares
+app.use(express.static('public'));
 app.use(express.json());
 app.use(cors());
 
@@ -18,17 +19,19 @@ app.use(cors());
 // ROUETES 
 const userRoutes = require('./routes/user');
 const authRoutes = require('./routes/auth');
+const watsonRoutes = require('./routes/watson2');
+const voice = require('./routes/voice')
+//const assistantRoutes = require('./routes/assistant')
+
 
 app.use('/api/user', userRoutes);
-app.use('/api/auth', authRoutes);
+app.use('/api/auth', authRoutes); 
+app.use('/api/text', watsonRoutes);
+app.use('/api/speech', voice);
+//app.use('/api/assistant', assistantRoutes);
 
-const StaffSignUP = require('./routes/staff');  
-const SatffAuth = require('./routes/staffAuth');  
-
-app.use('/api/staff', StaffSignUP); 
-app.use('/api/staff/auth', SatffAuth); 
 
  
 //Port 
-const port = process.env.PORT || 8080;
+const port = process.env.PORT || 8080; 
 app.listen(port, () => console.log("Port listening on "+ port)); 
